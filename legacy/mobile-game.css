@@ -1,0 +1,194 @@
+.mobile-journey { display: none; }
+
+@media (max-width: 710px) {
+  :root {
+    --phone-night: #17162a;
+    --phone-cream: #ffead0;
+    --phone-mute: #d3c9db;
+    --phone-gold: #ffd896;
+    --phone-rose: #744c68;
+    --phone-safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  body { background: var(--phone-night); }
+  .game-shell { width: 100%; padding-bottom: calc(96px + var(--phone-safe-bottom)); }
+  .game-header {
+    min-height: calc(64px + env(safe-area-inset-top, 0px));
+    padding: env(safe-area-inset-top, 0px) 16px 0;
+    gap: 8px;
+    position: sticky;
+    top: 0;
+    z-index: 9;
+    border-bottom: 1px solid #fff0d01c;
+    background: #19162aee;
+    backdrop-filter: blur(14px);
+  }
+  .game-brand { gap: 9px; min-width: 0; }
+  .game-brand-mark { width: 36px; height: 36px; border-radius: 50%; background: radial-gradient(circle at 30% 20%, #664460, #322640 70%); border-color: #a0818259; }
+  .game-brand h1 { font-size: clamp(14px, 4vw, 17px); line-height: 1.17; color: var(--phone-cream); }
+  .game-year, .game-status, .paw-progress, .game-intro { display: none; }
+  .mobile-progress {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 66px;
+    min-height: 44px;
+    padding: 0 10px;
+    border: 1px solid #957f926e;
+    border-radius: 99px;
+    background: #28233b;
+    color: var(--phone-gold);
+  }
+  .mobile-progress strong { font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .mobile-progress strong span { color: #e1c6d4; font-size: 12px; margin-left: 2px; }
+
+  .map-compact { height: clamp(1370px, 182svh, 1540px); border: 0; border-radius: 0; background: #28273d; }
+  .map-compact .map-art {
+    background:
+      linear-gradient(180deg, #21142f8f, #20173018 20%, #11172c37 59%, #1d1b3199 88%, #19162a),
+      url('/mobile-journey-3d.webp') center / cover,
+      linear-gradient(#342744, #203944 60%, #2c3148);
+  }
+  .map-compact .map-art::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(90deg, #17162b57, transparent 30% 70%, #17162b57);
+  }
+  .trail-chapter {
+    left: 16px;
+    right: auto;
+    min-height: 42px;
+    gap: 8px;
+    padding: 5px 11px 5px 6px;
+    border: 1px solid #e9c59b50;
+    border-radius: 100px;
+    background: #241e34df;
+    box-shadow: 0 6px 22px #16142650;
+  }
+  .trail-chapter-pass { border-color: #b1cdc86e; background: #223943e8; }
+  .trail-chapter-citadel { border-color: #d09c946e; background: #4b3048ed; }
+  .chapter-symbol { width: 29px; height: 29px; flex-basis: 29px; border: 0; color: var(--phone-gold); background: #f9d89d1e; }
+  .chapter-symbol svg { width: 15px; height: 15px; }
+  .trail-chapter h2 { font-size: 13px; color: var(--phone-cream); line-height: 1.1; }
+  .trail-chapter div > span { font-size: 11px; line-height: 1.1; color: #e7cbcc; }
+  .map-compact .pin { width: 58px; height: 58px; border-radius: 50%; }
+  .map-compact .pin-marker { width: 51px; height: 51px; font-size: 17px; border-width: 1px; box-shadow: 0 6px 18px #161323a9; }
+  .map-compact .pin.visited .pin-marker { background: linear-gradient(145deg, #91bb9a, #3f665c 78%); color: #fff7db; border-color: #c1d7b48c; }
+  .map-compact .pin.locked .pin-marker { width: 42px; height: 42px; color: #e1c7df; border-color: #af9aa660; background: #27213add; }
+  .map-compact .pin.next-pin .pin-marker {
+    color: #372337;
+    background: radial-gradient(circle at 34% 22%, #fff2d2, #edb777 78%);
+    border-color: #ffedbb;
+    box-shadow: 0 5px 0 #9f665d, 0 0 0 5px #ffda9130, 0 8px 22px #1b0d26bc;
+  }
+  .map-compact .pin:active:not(:disabled) .pin-marker { transform: scale(.94); }
+  .pin-caption {
+    position: absolute; left: calc(100% + 5px); top: 50%; transform: translateY(-50%);
+    display: grid; gap: 1px; pointer-events: none; text-align: left; width: max-content;
+    max-width: min(39vw, 155px); border: 1px solid #eed2b22d; border-radius: 10px;
+    padding: 4px 7px; background: #201a31e8; color: #fff0d5;
+    font-size: 13px; line-height: 1.15; font-weight: 720; white-space: normal;
+  }
+  .pin-caption small { color: #e1c8d5; font-size: 10px; font-weight: 600; }
+  .pin-label-left .pin-caption { left: auto; right: calc(100% + 5px); text-align: right; }
+  .pin.locked .pin-caption { color: #e3cfdf; background: #261f35cf; }
+  .pin.next-pin .pin-caption { background: #493348ec; border-color: #efc58c8c; }
+  .map-loading { bottom: 30px; z-index: 4; }
+
+  .mobile-journey {
+    position: fixed;
+    display: grid;
+    gap: 7px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+    padding: 28px 16px calc(13px + var(--phone-safe-bottom));
+    background: linear-gradient(180deg, transparent 0, #17162afa 28px, #17162a);
+    pointer-events: none;
+  }
+  .mobile-welcome { padding-top: 34px; }
+  .mobile-journey-copy { color: var(--phone-cream); width: min(100%, 480px); margin: 0 auto 5px; }
+  .mobile-location { color: #f1c5a1; font-size: 12px; font-weight: 650; }
+  .mobile-journey h2 { font: 400 clamp(26px, 8vw, 37px)/1.07 Georgia, serif; text-wrap: balance; letter-spacing: -.025em; }
+  .mobile-go {
+    pointer-events: auto; display: grid; align-items: center; grid-template-columns: 38px minmax(0, 1fr) 24px; gap: 10px;
+    width: min(100%, 480px); text-align: left; margin-inline: auto;
+    min-height: 64px; padding: 8px 12px; color: #3c2636;
+    border: 1px solid #fff0cb; border-radius: 17px; background: linear-gradient(140deg, #fff1cd, #f6c88a);
+    box-shadow: 0 4px 0 #905f6a, 0 9px 24px #140c20b0;
+  }
+  .mobile-go:active { transform: translateY(2px); box-shadow: 0 2px 0 #905f6a, 0 6px 16px #140c2096; }
+  .mobile-go-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: #b97a662b; color: #56354b; }
+  .mobile-go-copy { display: grid; justify-items: start; line-height: 1.14; }
+  .mobile-go-copy small { font-size: 11px; color: #6d4559; font-weight: 750; }
+  .mobile-go-copy strong { font-size: clamp(15px, 4.5vw, 19px); font-weight: 800; text-wrap: balance; }
+
+  .memory-sheet {
+    max-height: 100dvh; width: 100%; height: 100dvh; inset: 0; margin: 0; overflow-y: auto;
+    overscroll-behavior-y: contain; border: 0; border-radius: 0;
+    background: linear-gradient(160deg, #3c2b4f, var(--phone-night) 52%, #251b36);
+  }
+  .memory-sheet::backdrop { background: #151126; }
+  .memory-sheet .memory-content {
+    width: min(100%, 550px);
+    min-height: 100%;
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 16px calc(16px + var(--phone-safe-bottom));
+    margin: auto; display: flex; flex-direction: column;
+  }
+  .memory-sheet .game-icon-button { border-radius: 50%; background: #332742d9; border-color: #a38ba27a; width: 46px; height: 46px; flex: 0 0 46px; }
+  .memory-copy { padding: 12px 0 18px; }
+  .memory-copy h2, .photo-game h2 { font-size: clamp(30px, 8.7vw, 44px); text-wrap: balance; }
+  .memory-copy p, .photo-game-hint { color: #eedfef; font-size: 15px; line-height: 1.45; text-wrap: pretty; }
+  .memory-sheet .keepsake { align-self: stretch; margin: auto 0 12px; padding: 7px; border-radius: 15px; background: #26203a; }
+  .memory-sheet .keepsake-image { height: clamp(160px, 46dvh, 455px); }
+  .memory-next { margin-top: auto; }
+  .memory-sheet:has(.keepsake) .memory-next { margin-top: 3px; }
+  .memory-sheet .game-button { min-height: 52px; border-radius: 13px; }
+  .birthday-sheet { background: radial-gradient(ellipse at 50% 22%, #71425f, #3d2545 42%, #1b172c 78%); }
+  .birthday-sheet .memory-copy { text-align: center; }
+  .birthday-sheet .memory-copy h2 { color: var(--phone-gold); font-size: clamp(39px, 12vw, 62px); }
+  .birthday-sheet .birthday-sparkles { margin-top: 12px; }
+  .birthday-sheet:not(:has(.keepsake)) .memory-copy { margin-block: auto; }
+
+  .photo-game {
+    --stage-sky: #2c314b;
+    --stage-area: 95%;
+    background:
+      linear-gradient(180deg, #1d172bb8 0%, #17162af7 37%, #17162af7 82%, #292039),
+      url('/mobile-journey-3d.webp') center var(--stage-area) / auto 236% no-repeat,
+      var(--stage-sky);
+  }
+  .photo-game[data-region='pass'] { --stage-area: 50%; --stage-sky: #2b3e47; }
+  .photo-game[data-region='hue'] { --stage-area: 9%; --stage-sky: #4d2c4b; }
+  .photo-game .memory-content { padding-top: calc(12px + env(safe-area-inset-top, 0px)); }
+  .photo-game-place { font-size: 13px; color: #ffdcac; }
+  .photo-game h2 { margin-top: 13px; color: #fff0d2; line-height: 1.02; }
+  .photo-game-hint { margin: 0 0 14px; }
+  .mobile-play-area { display: flex; flex-direction: column; flex: 1 0 auto; justify-content: center; min-width: 0; }
+  .photo-game .photo-playfield, .photo-game .door-grid, .photo-game .odd-grid, .photo-game .choice-grid { width: 100%; margin-block: auto; }
+  .photo-game .photo-playfield {
+    aspect-ratio: 6 / 5; max-height: min(43dvh, 420px); min-height: min(160px, 26dvh);
+    flex-shrink: 0; border: 1px solid #c69e9b77; border-radius: 18px; box-shadow: 0 8px 25px #100c1f8c;
+  }
+  .photo-game .photo-game-controls {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center; margin-top: 13px; padding: 7px 7px 7px 10px;
+    background: #28243c; border: 1px solid #8d779b57; border-radius: 16px;
+  }
+  .photo-game-controls .game-button { min-height: 49px; padding-inline: 11px; }
+  .photo-game .photo-game-controls > span, .photo-game-progress { font-size: 13px; color: var(--phone-mute); }
+  .photo-game .mobile-play-area:has(.photo-game-progress) > :is(.photo-playfield, .door-grid, .odd-grid) { margin-bottom: 0; }
+  .photo-game .photo-game-progress {
+    align-self: center; margin: 10px auto auto; padding: 7px 12px; border-radius: 100px;
+    border: 1px solid #dfc4e83d; background: #302641; text-align: center;
+  }
+  .photo-game-next { flex: 0 0 auto; min-height: 54px; margin-top: 13px; box-shadow: 0 3px 0 #97656e; }
+  .photo-game .door-grid { gap: 8px; }
+  .photo-game .photo-door { height: clamp(78px, 18dvh, 160px); border-radius: 12px; }
+  .photo-game .odd-photo, .photo-game .choice-frame { height: clamp(110px, 38dvh, 295px); }
+  .photo-game .trail-point { min-width: 48px; min-height: 48px; }
+  .photo-game .lens-input { padding: 3px 0; }
+  .photo-game .lens-input input { min-height: 48px; }
+}
